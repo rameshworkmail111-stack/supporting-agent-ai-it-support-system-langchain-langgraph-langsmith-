@@ -233,3 +233,16 @@ The goal of Supporting Agent is to reduce repetitive IT helpdesk workload, impro
 
 **Project:** Supporting Agent – AI-Powered IT Employee Support System  
 **Repository:** [GitHub Repository](https://github.com/rameshworkmail111-stack/supporting-agent-ai-it-support-system-langchain-langgraph-langsmith-)
+
+--- 
+
+## Application Screenshots
+
+### Employee Dashboard
+![Employee Dashboard](screenshots/dashboard_1.png)
+
+### AI Support Chat
+![AI Support Chat](screenshots/dashboard_2.png)
+
+### Ticket Management
+![Ticket Management](screenshots/tickets.png)
