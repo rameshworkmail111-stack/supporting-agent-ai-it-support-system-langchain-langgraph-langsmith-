@@ -118,20 +118,20 @@ If the context does not answer the question, say so clearly.
     ]
 
     # Extract readable text from Gemini response
-    if isinstance(response.content, str):
-        answer = response.content
 
+    if isinstance(response.content, str):
+        answer = response.content.strip()
     else:
         text_blocks = []
 
-    for block in response.content:
-        if isinstance(block, str):
-            text_blocks.append(block)
+        for block in response.content:
+            if isinstance(block, str):
+                text_blocks.append(block)
 
-        elif isinstance(block, dict) and block.get("type") == "text":
-            text_blocks.append(block.get("text", ""))
+            elif isinstance(block, dict) and block.get("type") == "text":
+                text_blocks.append(block.get("text", ""))
 
-    answer = "\n".join(text_blocks).strip()
+        answer = "\n".join(text_blocks).strip()
 
     return {
         "query": query,
