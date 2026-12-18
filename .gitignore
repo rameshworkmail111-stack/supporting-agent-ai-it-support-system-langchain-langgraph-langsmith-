@@ -39,3 +39,17 @@ chroma_db/
 build/
 dist/
 *.egg-info/
+
+# Local application data
+data/app_data.json
+
+# Unused frontend Vite scaffold
+frontend/node_modules/
+frontend/package.json
+frontend/package-lock.json
+frontend/vite.config.js
+frontend/eslint.config.js
+frontend/src/
+frontend/public/
+frontend/.gitignore
+frontend/README.md
