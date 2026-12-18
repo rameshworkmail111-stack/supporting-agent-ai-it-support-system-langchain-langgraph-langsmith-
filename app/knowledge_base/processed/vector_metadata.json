@@ -1,0 +1,20 @@
+[
+    {
+        "page_content": "Wi-Fi Troubleshooting Guide\n\nIssue: Employee laptop cannot connect to Wi-Fi.\n\nStep 1: Verify that Wi-Fi is enabled on the laptop.\n\nStep 2: Check whether Airplane Mode is disabled.\n\nStep 3: Confirm that the employee is connecting to the correct\norganizational Wi-Fi network.\n\nStep 4: Disconnect from the network and reconnect.\n\nStep 5: Restart the laptop if the connection still fails.\n\nStep 6: If the issue persists, contact the IT Support team\nand provide the error message.",
+        "metadata": {
+            "source": "app\\knowledge_base\\documents\\networking\\wifi_troubleshooting.txt",
+            "file_name": "wifi_troubleshooting.txt",
+            "file_type": "txt",
+            "chunk_index": 0
+        }
+    },
+    {
+        "page_content": "Security Note:\nNever ask employees to share their passwords or MFA codes.",
+        "metadata": {
+            "source": "app\\knowledge_base\\documents\\networking\\wifi_troubleshooting.txt",
+            "file_name": "wifi_troubleshooting.txt",
+            "file_type": "txt",
+            "chunk_index": 1
+        }
+    }
+]

@@ -1,0 +1,64 @@
+{
+    "employees": [
+        {
+            "employee_id": "EMP001",
+            "full_name": "Alex Johnson",
+            "email": "alex@example.com",
+            "department": "Engineering",
+            "role": "employee",
+            "is_active": true,
+            "password_hash": "scrypt$06d4e8b4abdf6f83816c673801febfe0$35f39fd64d0fc4b2fcbb9ad1c50a6367d7cc6c9a0febb31a1958c89d2ef2a2353fb09305f8a4cb716a97832b8ea75f11997eca21c3124d8053ed0affbc0aa8eb"
+        },
+        {
+            "employee_id": "EMP002",
+            "full_name": "Sarah Williams",
+            "email": "sarah@example.com",
+            "department": "Finance",
+            "role": "employee",
+            "is_active": true,
+            "password_hash": "scrypt$891442d9101c57c8a6efd0fe63850c9f$9652a7bb191bf42110176752cb786cdb8575eb8b90aec8708f451bd596a13edec7ffedba41315f02c7b49b5ed8e14857cf76e023492594d71da61b64b4822a3b"
+        },
+        {
+            "employee_id": "IT001",
+            "full_name": "David Miller",
+            "email": "david.it@example.com",
+            "department": "IT Support",
+            "role": "it_engineer",
+            "is_active": true,
+            "password_hash": "scrypt$7ad1faabe0b90ac3b9cd92841e451414$2c67abfbfe86ac0ebad8c57065542c0e636a6e17ceef862d755b44445065d96ef431129b8304e0329720e621aae8cdfbe7f7c102c60612bb2af4432f5e329c68"
+        },
+        {
+            "employee_id": "ADM001",
+            "full_name": "System Administrator",
+            "email": "admin@example.com",
+            "department": "IT",
+            "role": "admin",
+            "is_active": true,
+            "password_hash": "scrypt$ab18a420ed72d99c5eb8d195cafda5f1$fae1317de2a8c22a8fbbee8b89b04611fdb7efc871eb99acd1ac91d0f04e546c0f4a8dd42fda5cb6c6e34de079aa7b9ccbd84419b989614631fdc4f623e653ab"
+        }
+    ],
+    "devices": [
+        {
+            "device_id": "DEV001",
+            "employee_id": "EMP001",
+            "device_type": "Laptop",
+            "brand": "Dell",
+            "model": "Latitude 5440",
+            "operating_system": "Windows 11",
+            "status": "Active"
+        },
+        {
+            "device_id": "DEV002",
+            "employee_id": "EMP002",
+            "device_type": "Laptop",
+            "brand": "HP",
+            "model": "EliteBook 840",
+            "operating_system": "Windows 11",
+            "status": "Active"
+        }
+    ],
+    "tickets": [],
+    "escalations": [],
+    "conversations": [],
+    "audit_logs": []
+}
