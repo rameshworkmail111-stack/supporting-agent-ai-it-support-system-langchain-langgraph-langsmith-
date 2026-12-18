@@ -1,7 +1,11 @@
 
 # app/main.py
 
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.core.config import settings
 
@@ -16,6 +20,10 @@ from app.api.routes import (
     escalations,
 )
 
+
+# Frontend directory
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+ 
 
 # Initialize FastAPI application
 app = FastAPI(
@@ -43,12 +51,15 @@ for router in routers:
     )
 
 
-# Root endpoint
-@app.get("/")
-def root():
-    return {
-        "message": "Welcome to Supporting Agent API",
-        "project": settings.APP_NAME,
-        "environment": settings.APP_ENV,
-        "status": "Running",
-    }
+# Serve frontend static assets
+app.mount(
+    "/static",
+    StaticFiles(directory=str(FRONTEND_DIR)),
+    name="static",
+)
+
+
+# Serve React frontend
+@app.get("/", include_in_schema=False)
+def frontend():
+    return FileResponse(FRONTEND_DIR / "index.html")
