@@ -1,4 +1,15 @@
 # ------------------------------
+# Backend - FastAPI
+# ------------------------------
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+python-jose[cryptography]
+email-validator
+python-dotenv
+
+# ------------------------------
 # RAG - Document Processing
 # ------------------------------
 pypdf
@@ -8,18 +19,24 @@ python-docx
 # RAG - Text Processing
 # ------------------------------
 langchain-text-splitters
+langchain-core
 
 # ------------------------------
-# RAG - Embeddings
-# ------------------------------
-sentence-transformers
-
-# ------------------------------
-# RAG - Vector Database
-# ------------------------------
-faiss-cpu
-
-# ------------------------------
-# RAG - Gemini LLM Integration
+# RAG - Gemini LLM & Embeddings
 # ------------------------------
 langchain-google-genai
+
+# ------------------------------
+# RAG - Vector Processing
+# ------------------------------
+numpy
+
+# ------------------------------
+# LangSmith - Observability
+# ------------------------------
+langsmith
+
+# ------------------------------
+# Testing
+# ------------------------------
+pytest
