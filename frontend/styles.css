@@ -1,0 +1,415 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    background: #f5f7fb;
+    color: #18243a;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    background: #14243b;
+    color: white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand, .profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon, .assistant-avatar {
+    width: 42px;
+    height: 42px;
+    background: #315fce;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+}
+
+.brand h2 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.brand span, .profile span {
+    display: block;
+    color: #aab7cb;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+nav {
+    margin-top: 55px;
+}
+
+.nav-item {
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 9px;
+    color: #c2cddd;
+    font-size: 14px;
+}
+
+.nav-item.active {
+    background: #29436b;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #34445c;
+    padding-top: 20px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    background: #49658e;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.main {
+    flex: 1;
+    padding: 0 45px 35px;
+    min-width: 0;
+}
+
+.topbar {
+    height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5eaf1;
+}
+
+.topbar h3 {
+    margin: 0 0 5px;
+}
+
+.topbar span {
+    color: #8792a3;
+    font-size: 12px;
+}
+
+.online {
+    color: #25855d;
+    font-size: 12px;
+}
+
+.online span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #28a66b;
+    margin-right: 6px;
+}
+
+.welcome {
+    padding: 35px 0 22px;
+}
+
+.eyebrow {
+    color: #315fce;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.welcome h1 {
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.welcome p {
+    color: #7c8799;
+    font-size: 14px;
+}
+
+.chat-panel {
+    background: white;
+    border: 1px solid #e6eaf0;
+    border-radius: 14px;
+    max-width: 950px;
+    height: 590px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 25px #17243a08;
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.chat-header span {
+    display: block;
+    font-size: 11px;
+    color: #8994a4;
+    margin-top: 5px;
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 22px;
+}
+
+.message-row {
+    display: flex;
+    margin-bottom: 18px;
+}
+
+.message-row.user {
+    justify-content: flex-end;
+}
+
+.message {
+    max-width: 80%;
+    background: #f1f4f9;
+    padding: 14px;
+    border-radius: 12px;
+}
+
+.user .message {
+    background: #e6edff;
+}
+
+.message-label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #315fce;
+    margin-bottom: 8px;
+}
+
+.message-text {
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.metadata span {
+    background: white;
+    border: 1px solid #e0e6ee;
+    border-radius: 6px;
+    padding: 5px 7px;
+    font-size: 10px;
+}
+
+.sources {
+    border-top: 1px solid #dce3ed;
+    margin-top: 12px;
+    padding-top: 10px;
+    font-size: 11px;
+}
+
+.sources p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.loading {
+    color: #315fce;
+    font-size: 12px;
+}
+
+.chat-input {
+    display: flex;
+    padding: 16px;
+    border-top: 1px solid #edf0f4;
+    gap: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #dfe5ed;
+    border-radius: 9px;
+    outline: none;
+}
+
+.chat-input input:focus {
+    border-color: #315fce;
+}
+
+.chat-input button {
+    background: #315fce;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 0 24px;
+    cursor: pointer;
+}
+
+.chat-input button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.disclaimer {
+    font-size: 10px;
+    text-align: center;
+    color: #9aa3b1;
+    padding: 0 10px 10px;
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        padding: 0 15px 20px;
+    }
+
+    .welcome h1 {
+        font-size: 22px;
+    }
+
+    .chat-panel {
+        height: 65vh;
+    }
+
+    .online {
+        display: none;
+    }
+} 
+
+
+/* Ticket Management */
+
+.nav-item {
+    cursor: pointer;
+}
+
+.ticket-panel {
+    margin-top: 20px;
+    padding: 25px;
+    height: auto;
+    overflow: visible;
+}
+
+.ticket-panel h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.ticket-panel form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ticket-panel label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #26364d;
+}
+
+.ticket-panel textarea,
+.ticket-panel select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce2eb;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    background: #fff;
+    color: #26364d;
+    box-sizing: border-box;
+}
+
+.ticket-panel textarea {
+    resize: vertical;
+}
+
+.ticket-panel form button,
+.ticket-heading button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #315fbd;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.ticket-panel button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.ticket-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.ticket-heading h3 {
+    margin: 0;
+}
+
+.ticket-card {
+    padding: 18px;
+    margin-top: 15px;
+    border: 1px solid #e0e6ef;
+    border-radius: 10px;
+    background: #f8faff;
+}
+
+.ticket-card p {
+    line-height: 1.6;
+}
+
+.ticket-card small {
+    color: #778397;
+}
+
+.ticket-status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #e5edff;
+    color: #315fbd;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.ticket-success {
+    color: #16834a;
+    font-weight: 600;
+}
+
+.ticket-error {
+    color: #c0392b;
+    font-weight: 600;
+}
