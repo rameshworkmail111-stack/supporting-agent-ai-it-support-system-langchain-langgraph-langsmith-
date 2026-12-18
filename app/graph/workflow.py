@@ -1,4 +1,5 @@
 # Native Python Workflow - Supporting Agent
+# Phase 3: Conversation Context Integration
 
 from app.agents.nodes import (
     classify_issue,
@@ -7,14 +8,18 @@ from app.agents.nodes import (
 )
 
 
-def run_support_agent(query: str) -> dict:
-    """Execute the IT support workflow without LangGraph."""
+def run_support_agent(
+    query: str,
+    conversation_history: list[dict] | None = None,
+) -> dict:
+    """Execute the IT support workflow with conversation context."""
 
     if not query or not query.strip():
         raise ValueError("Employee query cannot be empty.")
 
     state = {
         "query": query.strip(),
+        "conversation_history": conversation_history or [],
     }
 
     # Step 1: Classify the employee's issue

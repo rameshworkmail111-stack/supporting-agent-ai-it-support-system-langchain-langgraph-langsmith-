@@ -1,5 +1,17 @@
-
 const { useState } = React;
+
+// Markdown rendering component
+function MarkdownMessage({ content }) {
+    const html = marked.parse(content || "");
+    const sanitizedHtml = DOMPurify.sanitize(html);
+
+    return (
+        <div
+            className="markdown-content"
+            dangerouslySetInnerHTML={{ __html: sanitizedHtml }}
+        />
+    );
+}
 
 function App() {
     const EMPLOYEE_ID = "EMP001";
@@ -24,62 +36,75 @@ function App() {
     const [priority, setPriority] = useState("normal");
 
     async function sendMessage(e) {
-        e.preventDefault();
-        if (!query.trim() || loading) return;
+    e.preventDefault();
+    if (!query.trim() || loading) return;
 
-        const userQuery = query.trim();
+    const userQuery = query.trim();
+
+    // Capture the previous conversation before adding the new message
+    const conversationHistory = messages
+        .slice(-10)
+        .map(message => ({
+            role: message.role,
+            content: message.text
+        }));
+
+    setMessages(prev => [
+        ...prev,
+        { role: "user", text: userQuery }
+    ]);
+
+    setQuery("");
+    setLoading(true);
+
+    try {
+        const response = await fetch("/api/v1/chat/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                query: userQuery,
+                conversation_history: conversationHistory
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Unable to process request.");
+        }
+
+        const sourceText = (data.retrieved_sources || [])
+            .map(source =>
+                `${source.source} (similarity: ${Number(source.similarity_score).toFixed(2)})`
+            )
+            .join("\n");
 
         setMessages(prev => [
             ...prev,
-            { role: "user", text: userQuery }
+            {
+                role: "assistant",
+                text: data.answer,
+                category: data.category,
+                priority: data.priority,
+                status: data.status,
+                sources: sourceText
+            }
         ]);
 
-        setQuery("");
-        setLoading(true);
-
-        try {
-            const response = await fetch("/api/v1/chat/", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ query: userQuery })
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.detail || "Unable to process request.");
+    } catch (error) {
+        setMessages(prev => [
+            ...prev,
+            {
+                role: "assistant",
+                text: "Sorry, I couldn't process your request. Please check the support service and try again."
             }
+        ]);
 
-            const sourceText = (data.retrieved_sources || [])
-                .map(source =>
-                    `${source.source} (similarity: ${Number(source.similarity_score).toFixed(2)})`
-                )
-                .join("\n");
+        console.error(error);
 
-            setMessages(prev => [
-                ...prev,
-                {
-                    role: "assistant",
-                    text: data.answer,
-                    category: data.category,
-                    priority: data.priority,
-                    status: data.status,
-                    sources: sourceText
-                }
-            ]);
-
-        } catch (error) {
-            setMessages(prev => [
-                ...prev,
-                {
-                    role: "assistant",
-                    text: "Sorry, I couldn't process your request. Please check the support service and try again."
-                }
-            ]);
-            console.error(error);
-        } finally {
-            setLoading(false);
-        }
+    } finally {
+        setLoading(false);
+    }
     }
 
     async function loadTickets() {
@@ -252,7 +277,7 @@ function App() {
                                             </div>
 
                                             <div className="message-text">
-                                                {message.text}
+                                                <MarkdownMessage content={message.text} />
                                             </div>
 
                                             {message.category && (

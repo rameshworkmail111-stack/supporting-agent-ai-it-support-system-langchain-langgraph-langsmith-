@@ -1,8 +1,11 @@
-
-# Phase 3 - Task 8: Complete RAG Pipeline
+# Phase 3 - Task 8: RAG Pipeline with Conversation Context
 
 from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain_core.messages import SystemMessage, HumanMessage
+from langchain_core.messages import (
+    SystemMessage,
+    HumanMessage,
+    AIMessage,
+)
 
 from app.core.config import settings
 from app.rag.retriever import retrieve_documents
@@ -26,6 +29,9 @@ Rules:
 8. Do not claim that an issue is resolved unless the employee confirms it.
 9. If the issue suggests a security incident, recommend immediate
    escalation to the IT Support/Security team.
+10. Use previous conversation messages to understand follow-up questions.
+11. Do not treat previous AI responses as approved knowledge-base evidence.
+12. Always ground troubleshooting instructions in the current retrieved context.
 
 Keep your response helpful, concise, and professional.
 """
@@ -48,11 +54,14 @@ def get_generation_model() -> ChatGoogleGenerativeAI:
 def generate_rag_response(
     query: str,
     top_k: int = 3,
+    conversation_history: list[dict] | None = None,
 ) -> dict:
-    """Retrieve knowledge and generate a grounded IT support answer."""
+    """Retrieve knowledge and generate a context-aware IT support answer."""
 
     if not query or not query.strip():
         raise ValueError("Employee query cannot be empty.")
+
+    conversation_history = conversation_history or []
 
     # Step 1: Retrieve relevant documents
     retrieved_documents = retrieve_documents(
@@ -85,29 +94,49 @@ Content:
 
     context = "\n".join(context_parts)
 
-    # Step 3: Construct the prompt
+    # Step 3: Construct conversation messages
+    messages = [
+        SystemMessage(content=SYSTEM_PROMPT),
+    ]
+
+    for history_message in conversation_history[-10:]:
+        role = history_message.get("role")
+        content = history_message.get("content", "")
+
+        if not content.strip():
+            continue
+
+        if role == "user":
+            messages.append(HumanMessage(content=content))
+
+        elif role == "assistant":
+            messages.append(AIMessage(content=content))
+
+    # Step 4: Add current query and retrieved context
     human_prompt = f"""
-Employee Question:
+Current Employee Question:
 {query}
 
 Retrieved Knowledge-Base Context:
 {context}
 
-Provide an answer based only on the retrieved context.
+Use the previous conversation only to understand the employee's
+current issue and follow-up question.
+
+Base all troubleshooting instructions on the retrieved knowledge-base
+context provided above.
+
 If the context does not answer the question, say so clearly.
 """
 
-    # Step 4: Generate the answer
+    messages.append(HumanMessage(content=human_prompt))
+
+    # Step 5: Generate the answer
     model = get_generation_model()
 
-    response = model.invoke(
-        [
-            SystemMessage(content=SYSTEM_PROMPT),
-            HumanMessage(content=human_prompt),
-        ]
-    )
+    response = model.invoke(messages)
 
-    # Step 5: Collect source information
+    # Step 6: Collect source information
     sources = [
         {
             "source": document.metadata.get("source"),
@@ -116,8 +145,6 @@ If the context does not answer the question, say so clearly.
         }
         for document in retrieved_documents
     ]
-
-    # Extract readable text from Gemini response
 
     if isinstance(response.content, str):
         answer = response.content.strip()

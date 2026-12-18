@@ -48,7 +48,12 @@ def classify_issue(state: SupportAgentState) -> dict:
 
 
 def retrieve_and_answer(state: SupportAgentState) -> dict:
-    result = generate_rag_response(state["query"])
+    """Retrieve knowledge and generate a context-aware response."""
+
+    result = generate_rag_response(
+        query=state["query"],
+        conversation_history=state.get("conversation_history", []),
+    )
 
     return {
         "answer": result["answer"],
